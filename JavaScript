@@ -1,0 +1,31 @@
+let kullaniciSkor = 0;
+let bilgisayarSkor = 0;
+
+function oyna(kullaniciSecimi) {
+  // ... (mevcut kodunuz)
+  
+  if (kullaniciSecimi === bilgisayarSecimi) {
+    sonucMetni += "Berabere!";
+  } else if (
+    (kullaniciSecimi === 'taş' && bilgisayarSecimi === 'makas') ||
+    (kullaniciSecimi === 'kâğıt' && bilgisayarSecimi === 'taş') ||
+    (kullaniciSecimi === 'makas' && bilgisayarSecimi === 'kâğıt')
+  ) {
+    sonucMetni += "Tebrikler, kazandın!";
+    kullaniciSkor++; // Skor artırıldı
+  } else {
+    sonucMetni += "Bilgisayar kazandı!";
+    bilgisayarSkor++; // Skor artırıldı
+  }
+
+  // Yeni skorları göster
+  document.getElementById('sonuc').innerHTML = sonucMetni;
+  document.getElementById('skor').innerHTML = `Skor: Sen ${kullaniciSkor} - ${bilgisayarSkor} Bilgisayar`;
+}
+
+function skorSifirla() {
+  kullaniciSkor = 0;
+  bilgisayarSkor = 0;
+  document.getElementById('skor').innerHTML = `Skor: Sen ${kullaniciSkor} - ${bilgisayarSkor} Bilgisayar`;
+  document.getElementById('sonuc').innerHTML = ""; // Sonucu temizle
+}

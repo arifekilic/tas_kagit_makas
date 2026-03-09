@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>Taş-Kâğıt-Makas Oyunu</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    margin-top: 50px;
+    background-color: #f0f8ff;
+    color: #333;
+  }
+  h1 {
+    color: #4b0082;
+    font-size: 3em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  button {
+    font-size: 24px;
+    padding: 15px 30px;
+    margin: 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, background-color 0.2s;
+  }
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+  }
+  button:nth-of-type(1) { background-color: #ea5943; color: white; }
+  button:nth-of-type(2) { background-color: #4a4ae6; color: white; }
+  button:nth-of-type(3) { background-color: #28dc79; color: white; }
+  #sonuc {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 30px;
+  }
+  #skor {
+    font-size: 22px;
+    margin-top: 25px;
+    font-weight: bold;
+  }
+  #skorSifirlaBtn {
+    background-color: #dc143c;
+    color: white;
+    font-size: 18px;
+    padding: 10px 20px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Taş - Kâğıt - Makas</h1>
+
+<button onclick="oyna('taş')">✊ Taş</button>
+<button onclick="oyna('kâğıt')">✋ Kâğıt</button>
+<button onclick="oyna('makas')">✌️ Makas</button>
+
+<div id="sonuc"></div>
+
+<div id="skor" style="font-size: 20px; margin-top: 20px;">
+  Skor: Sen 0 - 0 Bilgisayar
+</div>
+
+<button id="skorSifirlaBtn" onclick="skorSifirla()">Skoru Sıfırla</button>
+
+<script>
+let kullaniciSkor = 0;
+let bilgisayarSkor = 0;
+
+const emojiler = {
+  
+  'taş': '✊',
+  'kâğıt': '✋',
+  'makas': '✌️'
+};
+
+const kazanmaEsprileri = [
+    "Oyun bitti, yendin! Ama bu sadece bir ısınma maçıydı.",
+    "Kazandın, ama bilgisayar senden intikam almak için geri dönecek!",
+    "Bir efsane doğuyor! Tebrikler!",
+    "Vay canına! Bilgisayarın işlemcisi şaşkınlıkla dondu."
+];
+
+const kaybetmeEsprileri = [
+    "Sistem hatası! (Şaka şaka, kaybettin.)",
+    "Maalesef, bugün de olmadı. Şansını bir daha dene.",
+    "Bilgisayarım seni fena dağıttı! 😂",
+    "Yazılım hatası değil, insan hatası! 😆"
+];
+
+const berabereEsprileri = [
+    "Kararsızlık zirve yaptı. Tekrar deneyelim!",
+    "Bu bir bilmece mi? İkiniz de aynı şeyi seçtiniz!",
+    "Kimse kazanamadı. Bence ikinize de bir çay ısmarlayalım."
+];
+
+function getRandomEspri(liste) {
+    const randomIndex = Math.floor(Math.random() * liste.length);
+    return liste[randomIndex];
+}
+
+function oyna(kullaniciSecimi) {
+  const secenekler = ['taş', 'kâğıt', 'makas'];
+  const bilgisayarSecimi = secenekler[Math.floor(Math.random() * 3)];
+
+  let sonucRengi = '';
+  let sonucMetni = `Sen: ${emojiler[kullaniciSecimi]} | Bilgisayar: ${emojiler[bilgisayarSecimi]}<br>`;
+
+  if (kullaniciSecimi === bilgisayarSecimi) {
+    sonucMetni += getRandomEspri(berabereEsprileri);
+    sonucRengi = 'blue';
+  } else if (
+    (kullaniciSecimi === 'taş' && bilgisayarSecimi === 'makas') ||
+    (kullaniciSecimi === 'kâğıt' && bilgisayarSecimi === 'taş') ||
+    (kullaniciSecimi === 'makas' && bilgisayarSecimi === 'kâğıt')
+  ) {
+    sonucMetni += getRandomEspri(kazanmaEsprileri);
+    kullaniciSkor++;
+    sonucRengi = 'green';
+  } else {
+    sonucMetni += getRandomEspri(kaybetmeEsprileri);
+    bilgisayarSkor++;
+    sonucRengi = 'red';
+  }
+
+  document.getElementById('sonuc').innerHTML = `<span style="color: ${sonucRengi};">${sonucMetni}</span>`;
+  document.getElementById('skor').innerHTML = `Skor: Sen ${kullaniciSkor} - ${bilgisayarSkor} Bilgisayar`;
+}
+
+function skorSifirla() {
+  kullaniciSkor = 0;
+  bilgisayarSkor = 0;
+  document.getElementById('skor').innerHTML = `Skor: Sen ${kullaniciSkor} - ${bilgisayarSkor} Bilgisayar`;
+  document.getElementById('sonuc').innerHTML = "";
+}
+</script>
+
+</body>
+</html>
